@@ -8,6 +8,7 @@ import { EditorialPortrait } from '../../components/common/EditorialPortrait';
 import { BookCover } from '../../components/books/BookCover';
 import { BookGrid } from '../../components/books/BookGrid';
 import { JournalCard } from '../../components/journal/JournalCard';
+import { LIBRARY_MEDIA } from '../../assets/media';
 
 export const HomePage: React.FC = () => {
   const { books, categories, journalEntries, settings } = useLibrary();
@@ -30,8 +31,26 @@ export const HomePage: React.FC = () => {
   return (
     <div className="bg-canvas">
       {/* HERO SECTION — Editorial Split Composition */}
-      <section className="border-b border-line">
-        <div className="editorial-container py-12 sm:py-16 lg:py-20">
+      <section className="relative overflow-hidden border-b border-line bg-beige/40">
+        {/* Background Editorial Library Photography */}
+        <picture aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <source srcSet={LIBRARY_MEDIA.heroBackground} type="image/webp" />
+          <img
+            src={LIBRARY_MEDIA.heroBackgroundFallback}
+            alt=""
+            decoding="async"
+            fetchPriority="high"
+            className="h-full w-full object-cover object-right lg:object-center"
+          />
+        </picture>
+
+        {/* Subtle Warm Ivory Overlay for Editorial Readability */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#FAF8F4]/92 via-[#FAF8F4]/86 to-[#FAF8F4]/90 lg:bg-gradient-to-r lg:from-[#FAF8F4]/93 lg:via-[#FAF8F4]/84 lg:to-[#FAF8F4]/72"
+        />
+
+        <div className="editorial-container relative z-10 py-12 sm:py-16 lg:py-20">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left: Headline & Actions */}
             <motion.div
@@ -79,22 +98,41 @@ export const HomePage: React.FC = () => {
                   caption="Daanesh Durriya — Personal Library Curator"
                 />
 
-                <div className="mt-5 border-t border-line pt-4">
-                  <p className="editorial-label">Biography</p>
-                  <h2 className="mt-1 font-serif text-lg text-ink-primary">Daanesh Durriya</h2>
-                  <p className="mt-2 text-xs leading-relaxed text-ink-secondary">
-                    <span className="font-medium text-ink-primary">
-                      [Short Biography Placeholder — To be personalized by Daanesh Durriya.]
-                    </span>{' '}
-                    This section is reserved for Daanesh&apos;s own words introducing herself, her
-                    journey as a reader, and how her personal shelves grew into a shared community
-                    library.
+                <div className="mt-3 border border-line bg-canvas/95 p-4 sm:p-5">
+                  <h2 className="font-serif text-lg text-ink-primary">Daanesh Durriya</h2>
+                  <p className="mt-0.5 font-literary text-sm italic text-burgundy">
+                    Reader, Collector &amp; Curator of a Personal Library
                   </p>
-                  <p className="mt-2 text-xs leading-relaxed text-ink-secondary">
-                    Every book in this catalogue belongs to her personal physical
-                    collection—gathered over time across literary fiction, timeless classics,
-                    mystery, fantasy, Islamic scholarship, and thoughtful non-fiction.
-                  </p>
+                  <div className="mt-3 space-y-2.5 text-xs leading-relaxed text-ink-secondary">
+                    <p>
+                      For Daanesh Durriya, books are more than pages bound together; they are
+                      gateways to different worlds, perspectives and experiences. Every book holds a
+                      story, and every story has the power to leave something meaningful behind.
+                    </p>
+                    <p>
+                      What began as a personal collection has gradually grown into a library shaped
+                      by curiosity, imagination and a love for the written word. Her shelves bring
+                      together a diverse selection of literary fiction, timeless classics, mystery,
+                      fantasy, Islamic literature and thoughtful non-fiction &mdash; each
+                      representing a different corner of the literary world.
+                    </p>
+                    <p>
+                      This library is a reflection of her interests and the stories she has chosen
+                      to keep close. From unforgettable fictional worlds to works that inspire
+                      reflection and understanding, every title has a place in this growing
+                      collection.
+                    </p>
+                    <p>
+                      Through this little library, Daanesh hopes to share the joy of reading with
+                      others, giving more people the opportunity to discover a new favourite,
+                      revisit a timeless classic or find a story that stays with them long after the
+                      final page.
+                    </p>
+                    <p className="pt-1 font-medium text-ink-primary">
+                      Because a good book is never just read. It is experienced, remembered and
+                      shared.
+                    </p>
+                  </div>
                 </div>
               </div>
             </motion.div>

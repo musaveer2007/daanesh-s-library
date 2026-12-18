@@ -23,7 +23,7 @@ export const EditorialPortrait: React.FC<EditorialPortraitProps> = ({
 
   return (
     <figure className={`w-full ${aspectClass} mx-auto lg:ml-auto lg:mr-0`}>
-      <div className="relative overflow-hidden border border-line bg-beige/70 p-2.5 sm:p-3">
+      <div className="relative overflow-hidden border border-line bg-beige p-2.5 sm:p-3">
         <div className="relative aspect-[4/5] w-full overflow-hidden bg-surface">
           {!imageError ? (
             <img
@@ -68,8 +68,8 @@ export const EditorialPortrait: React.FC<EditorialPortraitProps> = ({
       </div>
 
       {caption && (
-        <figcaption className="mt-3 flex items-center justify-between text-[11px] text-ink-secondary">
-          <span className="font-literary text-sm italic text-ink-secondary">{caption}</span>
+        <figcaption className="mt-3 flex items-center justify-between border border-line bg-canvas/95 px-3 py-2 text-[11px] text-ink-primary">
+          <span className="font-literary text-sm italic text-ink-primary">{caption}</span>
           <span className="h-px w-8 bg-line" />
         </figcaption>
       )}

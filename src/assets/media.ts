@@ -10,6 +10,8 @@
 
 export const LIBRARY_MEDIA = {
   ownerPortrait: '/images/daanesh-portrait.jpg',
+  heroBackground: '/images/hero-library-bg.webp',
+  heroBackgroundFallback: '/images/hero-library-bg.jpg',
   coverBasePath: '/images/books',
 } as const;
 
