@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: #242424;
+  }
+
+  body {
+    overflow-x: hidden;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: #242424;
+  }
+}
+
+@layer components {
+  .editorial-container {
+    @apply mx-auto w-full max-w-catalogue px-5 sm:px-8 lg:px-12;
+  }
+
+  .editorial-label {
+    @apply font-sans text-[11px] font-medium uppercase tracking-editorial text-ink-secondary;
+  }
+
+  .editorial-divider {
+    @apply border-t border-line;
+  }
+
+  .editorial-input {
+    @apply w-full border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-ink-muted transition-colors duration-200 focus:border-burgundy focus:outline-none;
+  }
+
+  .editorial-select {
+    @apply w-full border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink-primary transition-colors duration-200 focus:border-burgundy focus:outline-none;
+  }
+}
+
+/* Subtle custom scrollbar for horizontal filter bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
