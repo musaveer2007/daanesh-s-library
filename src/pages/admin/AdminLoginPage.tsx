@@ -8,7 +8,7 @@ export const AdminLoginPage: React.FC = () => {
   const navigate = useNavigate();
 
   const [email, setEmail] = useState(
-    !isSupabaseConfigured && import.meta.env.DEV ? 'admin@daaneshlibrary.com' : ''
+    !isSupabaseConfigured ? 'admin@daaneshlibrary.com' : ''
   );
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -52,7 +52,7 @@ export const AdminLoginPage: React.FC = () => {
           <input
             id="admin-email"
             type="email"
-            required
+            required={isSupabaseConfigured}
             autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -68,11 +68,13 @@ export const AdminLoginPage: React.FC = () => {
           <input
             id="admin-password"
             type="password"
-            required
+            required={isSupabaseConfigured}
             autoComplete="current-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="Enter administrator password"
+            placeholder={
+              isSupabaseConfigured ? 'Enter administrator password' : 'Optional in preview mode'
+            }
             className="editorial-input mt-2"
           />
         </div>
@@ -88,12 +90,11 @@ export const AdminLoginPage: React.FC = () => {
         </Button>
       </form>
 
-      {!isSupabaseConfigured && import.meta.env.DEV && (
+      {!isSupabaseConfigured && (
         <div className="mt-6 border-t border-line pt-4 text-xs leading-relaxed text-ink-muted">
-          Local preview mode active (Supabase env variables not yet configured in{' '}
-          <code className="bg-surface px-1 py-0.5 text-[11px] text-ink-primary">.env.local</code>
-          ). Sign in with <code className="text-ink-primary">admin@daaneshlibrary.com</code> and
-          any 4+ character password to preview the Curator Desk.
+          Preview mode active (Supabase is not connected yet). Enter any email/password or click{' '}
+          <strong className="text-ink-primary">Sign In to Admin Desk</strong> directly to open the
+          Curator Desk.
         </div>
       )}
     </div>

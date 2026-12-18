@@ -246,16 +246,14 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
           if (active) setAuthLoading(false);
         }
       } else {
-        // Local preview mode (when .env.local is not configured)
-        if (import.meta.env.DEV) {
+        // Preview mode (when Supabase is not configured yet)
+        try {
           const devSession = sessionStorage.getItem(DEV_ADMIN_SESSION_KEY);
           if (devSession) {
-            try {
-              setAdminUser(JSON.parse(devSession) as AdminUser);
-            } catch {
-              sessionStorage.removeItem(DEV_ADMIN_SESSION_KEY);
-            }
+            setAdminUser(JSON.parse(devSession) as AdminUser);
           }
+        } catch {
+          sessionStorage.removeItem(DEV_ADMIN_SESSION_KEY);
         }
         setAuthLoading(false);
       }
@@ -309,30 +307,20 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
       }
     }
 
-    // Unconfigured Supabase fallback: strictly allowed in Vite dev mode only
-    if (!import.meta.env.DEV) {
-      return {
-        ok: false,
-        error: 'Supabase authentication is not configured for production.',
-      };
-    }
-
-    const normalized = email.trim().toLowerCase();
-    if (normalized !== 'admin@daaneshlibrary.com' || password.trim().length < 4) {
-      return {
-        ok: false,
-        error: 'Invalid local preview admin credentials.',
-      };
-    }
-
+    // Preview mode fallback when Supabase is not configured yet
+    const previewEmail = email.trim() || 'admin@daaneshlibrary.com';
     const devAdmin: AdminUser = {
       id: 'admin-01',
-      email: 'admin@daaneshlibrary.com',
+      email: previewEmail,
       fullName: 'Daanesh Durriya',
     };
-    sessionStorage.setItem(DEV_ADMIN_SESSION_KEY, JSON.stringify(devAdmin));
+    try {
+      sessionStorage.setItem(DEV_ADMIN_SESSION_KEY, JSON.stringify(devAdmin));
+    } catch {
+      // Ignore storage errors
+    }
     setAdminUser(devAdmin);
-    showToast(`Signed in as ${devAdmin.fullName} (Local Preview).`);
+    showToast(`Signed in as ${devAdmin.fullName}.`);
     return { ok: true };
   };
 
